@@ -1,0 +1,55 @@
+# ShowBio – SEO redirects, caching and compression
+Options -Indexes
+
+# Block the deployment's .git folder and repo files from the public web
+RedirectMatch 404 /\.git
+RedirectMatch 404 /README\.md$
+
+# Old pages -> new pages (keeps Google rankings, no "page not found")
+Redirect 301 /mohammed-shoeib-ahmer.html https://showbio.in/about.html
+Redirect 301 /showbageecha.html https://showbio.in/
+Redirect 301 /plantomart.html https://showbio.in/
+Redirect 301 /showplants.html https://showbio.in/
+Redirect 301 /ai-robotics.html https://showbio.in/
+Redirect 301 /best-plants-for-hyderabad-climate.html https://showbio.in/services.html
+Redirect 301 /terrace-garden-guide-hyderabad.html https://showbio.in/services.html
+Redirect 301 /vertical-garden-guide-hyderabad.html https://showbio.in/services.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://showbio.in%{REQUEST_URI} [L,R=301]
+
+# 2. www.showbio.in -> showbio.in (one canonical host)
+RewriteCond %{HTTP_HOST} ^www\.showbio\.in$ [NC]
+RewriteRule ^ https://showbio.in%{REQUEST_URI} [L,R=301]
+
+# 3. /index.html -> / (avoid duplicate home page)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [L,R=301]
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 1 hour"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+ExpiresByType text/javascript "access plus 1 week"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType image/jpeg "access plus 6 months"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml text/xml
+</IfModule>
+
+# Basic security headers
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
